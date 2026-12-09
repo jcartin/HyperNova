@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Nova for macOS (Apple Silicon): hold-to-dictate from the command line. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>nova-mac</AssemblyName>
+    <RootNamespace>Nova.Mac</RootNamespace>
+    <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <Version>1.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The parts of Nova.Engine with nothing Windows-only in them, shared until the Engine is split. -->
+    <Compile Include="..\Nova.Engine\AppPaths.cs" Link="Shared\AppPaths.cs" />
+    <Compile Include="..\Nova.Engine\Speech\ModelManager.cs" Link="Shared\ModelManager.cs" />
+    <Compile Include="..\Nova.Engine\Speech\SpeechLibraries.cs" Link="Shared\SpeechLibraries.cs" />
+    <Compile Include="..\Nova.Engine\Speech\SpeechRecognizer.cs" Link="Shared\SpeechRecognizer.cs" />
+    <Compile Include="..\Nova.Engine\Speech\SpeechSegmenter.cs" Link="Shared\SpeechSegmenter.cs" />
+    <Compile Include="..\..\tools\Nova.Cli\Wav.cs" Link="Shared\Wav.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.3" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.osx-arm64" Version="2.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nova.Core\Nova.Core.csproj" />
+  </ItemGroup>
+
+</Project>

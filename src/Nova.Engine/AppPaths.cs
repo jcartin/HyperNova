@@ -10,7 +10,10 @@ public static class AppPaths
 
     public static string Data => Override is { } home
         ? Path.Combine(home, "data")
-        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "HyperNova");
+        // On a Mac, .NET's ApplicationData is ~/.config; Mac apps keep theirs in ~/Library/Application Support.
+        : Path.Combine(Environment.GetFolderPath(OperatingSystem.IsMacOS()
+            ? Environment.SpecialFolder.LocalApplicationData
+            : Environment.SpecialFolder.ApplicationData), "HyperNova");
 
     // Models are large and replaceable, so they live outside the roaming profile.
     // NOVA_MODELS lets test runs share one download.
