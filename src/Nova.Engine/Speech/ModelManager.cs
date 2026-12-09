@@ -249,8 +249,9 @@ public static class ModelManager
         if (Directory.Exists(staging)) Directory.Delete(staging, recursive: true);
         Directory.CreateDirectory(staging);
 
-        // Windows ships bsdtar, which reads .tar.bz2.
-        var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "tar.exe"))
+        // Windows and macOS both ship bsdtar, which reads .tar.bz2.
+        var tar = OperatingSystem.IsWindows() ? Path.Combine(Environment.SystemDirectory, "tar.exe") : "/usr/bin/tar";
+        var start = new ProcessStartInfo(tar)
         {
             CreateNoWindow = true,
             UseShellExecute = false,
@@ -260,7 +261,7 @@ public static class ModelManager
         start.ArgumentList.Add("-xf");
         start.ArgumentList.Add(archive);
 
-        using var process = Process.Start(start) ?? throw new IOException("Could not start tar.exe.");
+        using var process = Process.Start(start) ?? throw new IOException("Could not start tar.");
         var errors = await process.StandardError.ReadToEndAsync(ct);
         await process.WaitForExitAsync(ct);
         if (process.ExitCode != 0) throw new IOException("Unpacking failed: " + errors.Trim());

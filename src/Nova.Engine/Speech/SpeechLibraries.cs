@@ -26,6 +26,9 @@ public static class SpeechLibraries
     /// </summary>
     public static void Ensure(TimeSpan patience)
     {
+        // Only Windows has an older copy of its own to get confused with.
+        if (!OperatingSystem.IsWindows()) return;
+
         lock (Gate)
         {
             if (_ready) return;
